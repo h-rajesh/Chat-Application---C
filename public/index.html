@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay — Real-time Chat</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">R</div><div><b>relay</b><small>REAL-TIME MESSAGING</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <div class="room active"><span class="hash">#</span><span>general</span><span class="room-dot"></span></div>
+    <div class="sidebar-info"><div class="info-icon">⌁</div><b>One room. Live conversation.</b><p>Messages are broadcast to everyone connected to this local chat server.</p></div>
+    <div class="sidebar-bottom"><span class="green-dot"></span><span id="sideStatus">Connecting to server</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="channel-title"><span>#</span> general</div><p>A shared space for your team to talk.</p></div><div class="top-right"><div class="online-pill"><i></i><strong id="onlineCount">0</strong> online</div><div class="user-chip"><div class="user-avatar" id="avatar">GU</div><span id="currentUser">Guest</span></div></div></header>
+    <section class="chat-area">
+      <div class="welcome"><div class="welcome-symbol">#</div><h1>Welcome to #general</h1><p>This is the beginning of the conversation. Say hello.</p></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </section>
+    <form id="composer" class="composer"><div class="composer-inner"><textarea id="messageInput" rows="1" maxlength="1000" placeholder="Message #general" autocomplete="off"></textarea><div class="composer-bottom"><span>Enter to send · Shift + Enter for a new line</span><button id="sendBtn" type="submit" aria-label="Send message">➤</button></div></div></form>
+    <footer><span class="connection-indicator" id="connectionDot"></span><span id="connectionText">Connecting...</span><span class="footer-right">Built with C · WebSockets · JavaScript</span></footer>
+  </main>
+  <aside class="members-panel"><div class="members-heading">IN THIS ROOM <span id="memberCount">0</span></div><div class="member"><div class="member-avatar you" id="memberAvatar">GU</div><div><b id="memberName">Guest</b><small><i></i> You</small></div></div><div class="members-note">Other connected people will appear here as they join this chat.</div></aside>
+</div>
+<div id="toast" class="toast"></div>
+<div id="nameGate" class="gate"><form id="nameForm" class="gate-card"><div class="brand-icon large">R</div><div class="eyebrow">WELCOME TO RELAY</div><h1>Join the conversation.</h1><p>Choose a display name to enter the general chat room.</p><label for="nameInput">DISPLAY NAME</label><input id="nameInput" maxlength="25" placeholder="e.g. Alex" required autocomplete="nickname"><button type="submit">Join chat <span>→</span></button><small>Local demo · No account required</small></form></div>
+<script src="/app.js"></script>
+</body></html>
